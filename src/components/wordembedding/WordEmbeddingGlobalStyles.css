@@ -1,0 +1,362 @@
+/* 词嵌入全局样式 */
+
+/* 词嵌入专用样式变量 - 深色主题 */
+:root {
+  /* 主色调 - 科技蓝 */
+  --we-primary-color: #1e40af;
+  --we-primary-light: #3b82f6;
+  --we-primary-dark: #1d4ed8;
+  --we-primary-ultra-light: #eff6ff;
+
+  /* 辅助色调 - 深蓝 */
+  --we-secondary-color: #0f3460;
+  --we-secondary-light: #16213e;
+  --we-secondary-dark: #0f0f23;
+  --we-secondary-ultra-light: rgba(59, 130, 246, 0.1);
+
+  /* 强调色调 - 青色 */
+  --we-accent-color: #0ea5e9;
+  --we-accent-light: #38bdf8;
+  --we-accent-dark: #0c4a6e;
+  --we-accent-ultra-light: rgba(56, 189, 248, 0.1);
+
+  /* 中性色调 - 深色主题 */
+  --we-neutral-50: #f8fafc;
+  --we-neutral-100: #f1f5f9;
+  --we-neutral-200: #e2e8f0;
+  --we-neutral-300: #cbd5e1;
+  --we-neutral-400: #94a3b8;
+  --we-neutral-500: #64748b;
+  --we-neutral-600: #475569;
+  --we-neutral-700: #334155;
+  --we-neutral-800: #1e293b;
+  --we-neutral-900: #0f172a;
+
+  /* 功能色调 */
+  --we-success-color: #00d4ff;
+  --we-warning-color: #f59e0b;
+  --we-error-color: #ef4444;
+  --we-info-color: #60a5fa;
+}
+
+/* 主容器样式 - 深色主题 */
+.wordembedding-main-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景效果 - 深色主题 */
+.wordembedding-main-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(96, 165, 250, 0.1) 0%, transparent 50%);
+  z-index: 0;
+}
+
+/* 内容包装器 */
+.wordembedding-content-wrapper {
+  flex: 1;
+  margin-left: 250px;
+  transition: margin-left 0.2s;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 120px);
+  /* 移除padding-top，让各模块完全控制自己的内容布局 */
+}
+
+/* 确保轮播图正确显示 */
+.wordembedding-introduction-panel {
+  position: relative;
+  z-index: 10;
+}
+
+/* 确保主内容区域不被遮挡 */
+.wordembedding-main {
+  position: relative;
+  z-index: 5;
+  /* 移除padding-top，让各模块完全控制自己的内容布局 */
+}
+
+/* 折叠侧边栏时的样式 */
+.wordembedding-content-wrapper.collapsed {
+  margin-left: 80px;
+}
+
+/* 页面内容区 */
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  position: relative;
+}
+
+/* 滚动条样式 */
+.page-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.page-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.page-content::-webkit-scrollbar-thumb {
+  background: rgba(45, 212, 191, 0.3);
+  border-radius: 3px;
+}
+
+.page-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.5);
+}
+
+/* 通用卡片样式 */
+.we-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(45, 212, 191, 0.1);
+}
+
+.we-card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* 按钮样式 */
+.we-button {
+  background: var(--we-primary-light);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.we-button:hover {
+  background: var(--we-primary-color);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);
+}
+
+.we-button-secondary {
+  background: var(--we-secondary-light);
+}
+
+.we-button-secondary:hover {
+  background: var(--we-secondary-color);
+}
+
+.we-button-accent {
+  background: var(--we-accent-light);
+}
+
+.we-button-accent:hover {
+  background: var(--we-accent-color);
+}
+
+/* 标题样式 */
+.we-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--we-primary-color);
+  margin-bottom: 16px;
+}
+
+.we-subtitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--we-neutral-700);
+  margin-bottom: 12px;
+}
+
+.we-heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--we-primary-dark);
+  margin-bottom: 20px;
+}
+
+/* 文本样式 */
+.we-text {
+  font-size: 16px;
+  color: var(--we-neutral-700);
+  line-height: 1.6;
+}
+
+.we-text-light {
+  color: var(--we-neutral-500);
+}
+
+/* 输入框样式 */
+.we-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--we-neutral-200);
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.we-input:focus {
+  outline: none;
+  border-color: var(--we-primary-light);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.1);
+}
+
+/* 滑块样式 */
+.we-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--we-neutral-200);
+  outline: none;
+
+}
+
+.we-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--we-primary-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.we-slider::-webkit-slider-thumb:hover {
+  background: var(--we-primary-color);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px rgba(45, 212, 191, 0.1);
+}
+
+/* 动画类 */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.we-animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.we-animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.we-animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .wordembedding-content-wrapper {
+    margin-left: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wordembedding-content-wrapper {
+    margin-left: 0;
+  }
+
+  .we-card {
+    padding: 16px;
+  }
+
+  .we-title {
+    font-size: 24px;
+  }
+
+  .we-subtitle {
+    font-size: 18px;
+  }
+
+  .we-heading {
+    font-size: 20px;
+  }
+}
+
+/* 工具提示样式 */
+.we-tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+}
+
+.we-tooltip .we-tooltip-text {
+  visibility: hidden;
+  width: 200px;
+  background-color: var(--we-neutral-800);
+  color: white;
+  text-align: center;
+  border-radius: 6px;
+  padding: 10px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -100px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 14px;
+}
+
+.we-tooltip:hover .we-tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* 加载状态 - 已迁移到各模块的loading-container样式 */

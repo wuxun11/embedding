@@ -1,0 +1,43 @@
+/* 词嵌入首页样式 */
+
+.wordembedding-homepage-container {
+  display: flex;
+  min-height: calc(100vh - 144px);
+  padding: 24px;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* 左侧导航区域 */
+.wordembedding-homepage-left {
+  flex: 1;
+  min-width: 350px;
+}
+
+/* 右侧介绍区域 */
+.wordembedding-homepage-right {
+  flex: 2;
+  min-width: 600px;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .wordembedding-homepage-container {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .wordembedding-homepage-left,
+  .wordembedding-homepage-right {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .wordembedding-homepage-container {
+    padding: 12px;
+    gap: 16px;
+  }
+}
